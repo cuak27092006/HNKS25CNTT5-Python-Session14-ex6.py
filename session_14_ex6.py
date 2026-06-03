@@ -20,23 +20,22 @@ def display_grades():
 
     if len(grade_book) == 0:
         print("Bảng điểm học sinh đang trống.")
-        return
+    else :
+        print("Mã SV | Tên Học Sinh | Điểm Toán | Điểm Anh | ĐTB")
 
-    print("Mã SV | Tên Học Sinh | Điểm Toán | Điểm Anh | ĐTB")
+        for student in grade_book:
+            math_score = student["info"][0]
+            english_score = student["info"][1]
 
-    for student in grade_book:
-        math_score = student["info"][0]
-        english_score = student["info"][1]
+            average = (math_score + english_score) / 2
 
-        average = (math_score + english_score) / 2
-
-        print(
-            f"{student['id']} | "
-            f"{student['name']} | "
-            f"{math_score} | "
-            f"{english_score} | "
-            f"{average}"
-        )
+            print(
+                f"{student['id']} | "
+                f"{student['name']} | "
+                f"{math_score} | "
+                f"{english_score} | "
+                f"{average}"
+            )
 
 
 def add_student():
@@ -70,14 +69,11 @@ def add_student():
                 break
 
     while True:
-        try:
             english_score = float(input("Nhập điểm Anh: "))
             if english_score < 0 or english_score > 10:
                 print("Điểm phải từ 0 đến 10, vui lòng nhập lại")
             else:
                 break
-        except:
-            print("Điểm phải là số!")
 
     student = {
         "id": student_id,
